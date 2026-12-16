@@ -32,8 +32,9 @@ h1,h2,h3{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:500;line-heig
 .top{display:flex;justify-content:space-between;align-items:center;max-width:1180px;margin:0 auto;padding:22px 20px 0;font-size:14px;color:#c9d3cc}
 .top b{color:var(--ivory);font-weight:700}
 .kicker{display:flex;align-items:center;gap:14px;color:#c9d3cc;font-size:15px;margin-bottom:22px}
-.hero h1{font-size:clamp(40px,7vw,76px)}
-.hero h1 em{display:block;font-style:italic;color:#e7c98c;font-size:.62em;margin-bottom:10px}
+.htxt{container-type:inline-size}
+.hero h1{font-size:7.1cqi;white-space:nowrap}
+.hero h1 em{display:block;font-style:italic;color:#e7c98c;font-size:max(.62em,22px);margin-bottom:10px}
 .hlead{color:#c9d3cc;max-width:46ch;margin:22px 0 30px;font-size:17px}
 .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:rgba(243,238,228,.18);border:1px solid rgba(243,238,228,.18);border-radius:16px;overflow:hidden}
 .facts div{background:var(--deep);padding:14px 16px}
@@ -47,7 +48,7 @@ h1,h2,h3{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:500;line-heig
 <header class="hero">
   <div class="top"><b>Art Music Entertainment</b><span>Proposta de orçamento</span></div>
   <div class="hgrid">
-    <div>
+    <div class="htxt">
       <div class="kicker"><span class="tri"><i></i><i></i><i></i></span>Festa italiana</div>
       <h1><em>Buon compleanno</em>Aniversário do Padre Patrick</h1>
       <p class="hlead">Selecionamos as atrações e a estrutura para a sua noite italiana. Assista aos vídeos, compare as opções e escolha a sua favorita.</p>
@@ -83,6 +84,7 @@ h1,h2,h3{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:500;line-heig
 .info{display:grid;gap:20px}
 .num{font-family:"Bodoni Moda",serif;font-style:italic;color:var(--red);font-size:19px}
 .band h3{font-size:clamp(38px,5vw,56px)}
+.mhead{display:none}
 .aviso{margin:0;padding:12px 16px;border-left:3px solid var(--red);background:light-dark(#fbeef0,#2a1a1d);border-radius:0 12px 12px 0;font-size:15px}
 .ig{color:var(--red);font-weight:700;text-decoration:none;justify-self:start;padding:6px 0;display:inline-flex;align-items:center;gap:8px;min-height:44px}
 .desc{color:var(--muted);margin:0;max-width:60ch}
@@ -108,7 +110,7 @@ summary b{color:var(--red);white-space:nowrap;flex:none}
 .dl ul{margin:6px 0 0;padding-left:18px}
 .soon{border:1px dashed var(--line);border-radius:20px;padding:28px;text-align:center;color:var(--muted)}
 .soon strong{display:block;font-family:"Bodoni Moda",serif;font-style:italic;font-weight:500;font-size:26px;color:var(--ink);margin-bottom:4px}
-@media(max-width:860px){.band{grid-template-columns:minmax(0,1fr);gap:28px}.media{position:static}.vids{max-width:440px;margin:0 auto}}
+@media(max-width:860px){.band{grid-template-columns:minmax(0,1fr);gap:20px}.media{position:static}.vids{max-width:440px;margin:0 auto}.mhead{display:grid;gap:6px}.info>.num,.info>h3{display:none}}
 </style>
 <main>
 <section class="sec" id="bandas">
@@ -264,6 +266,7 @@ document.getElementById('lista').innerHTML = BANDAS.map((b,i) => {
   const som = b.som ? `<details><summary>${esc(b.som.titulo)} <b>${esc(b.som.valor)}</b></summary><div class="dl"><div>Som<ul>${li(b.som.som)}</ul></div><div>Iluminação<ul>${li(b.som.luz)}</ul></div></div></details>` : '';
   const ext = b.extras?.length ? `<div><div class="lbl">Opcionais oferecidos pela banda</div><div class="ext">${b.extras.map(e=>`<div><span>${esc(e.item)}${e.nota?`<em>${esc(e.nota)}</em>`:''}</span><b>${esc(e.valor)}</b></div>`).join('')}</div></div>` : '';
   return `<article class="band">
+    <div class="mhead"><div class="num">Opção ${i+1}</div><h3>${esc(b.nome)}</h3></div>
     <div class="media"><div class="vids" id="v${i}">${m}</div>${nav}</div>
     <div class="info">
       <div class="num">Opção ${i+1}</div>
